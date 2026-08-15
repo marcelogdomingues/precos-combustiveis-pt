@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>precos-combustiveis — DGEG fuel-prices client SDKs (Portugal)</title>
+<meta name="description" content="Unofficial multi-language client SDKs (TypeScript, Java, .NET) for the DGEG fuel-prices API — Preços dos Combustíveis, Portugal. Stations, prices, districts, fuel types. Free, no key.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<style>
+  :root{
+    --accent:#22c55e; --accent-2:#16a34a; --amber:#f59e0b;
+    --bg:#08130d; --bg-2:#0b1c13; --card:#0f2417; --card-2:#0c1d12;
+    --border:#1d3f28; --border-soft:#152e1d;
+    --text:#e9f6ee; --muted:#a3c9b2; --muted-2:#6f9a82;
+    --radius:16px; --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:80px}
+  body{margin:0; font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased}
+  a{color:var(--accent); text-decoration:none} a:hover{text-decoration:underline}
+  code{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9em}
+  h2{font-size:1.9rem; font-weight:700; letter-spacing:-.02em; margin:0 0 .6rem}
+  h3{font-size:1.25rem; font-weight:600; margin:2rem 0 .4rem}
+  p{color:var(--muted)}
+  .container{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+  .section{padding:64px 0; border-top:1px solid var(--border-soft)}
+  .eyebrow{color:var(--accent); font-weight:600; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; margin:0 0 .3rem}
+  nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(12px); background:rgba(8,19,13,.72); border-bottom:1px solid var(--border-soft)}
+  .nav-in{max-width:var(--maxw); margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:20px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+  .brand .dot{width:12px; height:12px; border-radius:4px; background:linear-gradient(135deg,var(--accent),var(--amber))}
+  .nav-links{display:flex; gap:22px; margin-left:auto; align-items:center}
+  .nav-links a{color:var(--muted); font-size:.92rem; font-weight:500}
+  .nav-links a:hover{color:var(--text); text-decoration:none}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:10px; font-weight:600; font-size:.92rem; border:1px solid var(--border); color:var(--text); cursor:pointer; transition:.15s}
+  .btn:hover{text-decoration:none; border-color:var(--accent); transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent-2),var(--accent)); border:none; color:#04120a}
+  .btn.primary:hover{filter:brightness(1.08)}
+  @media(max-width:760px){.nav-links a:not(.btn){display:none}}
+  .hero{position:relative; overflow:hidden; padding:88px 0 72px; text-align:center}
+  .hero::before{content:""; position:absolute; inset:-40% 0 auto 0; height:520px; background:radial-gradient(60% 60% at 50% 0%, rgba(34,197,94,.16), transparent 70%); pointer-events:none}
+  .pill{display:inline-flex; gap:8px; align-items:center; padding:6px 14px; border-radius:999px; border:1px solid rgba(245,158,11,.4); background:rgba(245,158,11,.08); color:#fbbf24; font-size:.78rem; font-weight:600; letter-spacing:.08em}
+  .hero h1{font-size:3.4rem; font-weight:800; letter-spacing:-.04em; margin:22px 0 6px; line-height:1}
+  .hero .tag{font-size:1.28rem; color:var(--muted); max-width:720px; margin:0 auto 8px}
+  .hero .sub{color:var(--muted-2); max-width:640px; margin:0 auto}
+  .chips{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:26px 0 6px}
+  .chip{padding:8px 16px; border-radius:999px; background:var(--card); border:1px solid var(--border); font-weight:600; font-size:.9rem}
+  .hero-btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px}
+  .badges{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:26px} .badges img{height:20px}
+  @media(max-width:640px){.hero h1{font-size:2.4rem}.hero .tag{font-size:1.1rem}}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:28px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card-2)); border:1px solid var(--border); border-radius:var(--radius); padding:22px}
+  .card h4{margin:0 0 6px; font-size:1.05rem} .card p{margin:0; font-size:.94rem}
+  .ico{width:40px; height:40px; border-radius:11px; display:grid; place-items:center; margin-bottom:14px; background:rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.25); font-size:1.2rem}
+  .tabs{margin-top:18px; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--card-2)}
+  .tab-btns{display:flex; gap:2px; padding:8px 8px 0; background:var(--card); border-bottom:1px solid var(--border)}
+  .tab-btns button{background:transparent; border:none; color:var(--muted); font-family:inherit; font-weight:600; font-size:.9rem; padding:10px 16px; border-radius:9px 9px 0 0; cursor:pointer}
+  .tab-btns button.active{color:var(--text); background:var(--card-2)}
+  .tab-pane{display:none} .tab-pane.active{display:block} .tabs pre{margin:0}
+  pre{background:#07130c!important; border-radius:0; padding:20px; overflow:auto; margin:0}
+  pre code{background:none!important; padding:0}
+  :not(pre)>code{background:var(--card); border:1px solid var(--border); border-radius:6px; padding:.12em .4em}
+  .table-wrap{overflow:auto; border:1px solid var(--border); border-radius:var(--radius); margin-top:18px}
+  table{border-collapse:collapse; width:100%; font-size:.92rem}
+  th,td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--border-soft)}
+  th{background:var(--card); color:var(--muted); font-weight:600; font-size:.82rem; letter-spacing:.03em; text-transform:uppercase}
+  tr:last-child td{border-bottom:none} td code{color:var(--accent)}
+  .diagram{margin-top:22px; background:var(--card-2); border:1px solid var(--border); border-radius:var(--radius); padding:22px; text-align:center}
+  .mermaid{opacity:0; transition:opacity .3s} .mermaid[data-processed]{opacity:1}
+  details{background:var(--card-2); border:1px solid var(--border); border-radius:12px; padding:0 18px; margin-top:12px}
+  details summary{cursor:pointer; padding:16px 0; font-weight:600; list-style:none; display:flex; justify-content:space-between; align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+"; color:var(--accent); font-size:1.3rem} details[open] summary::after{content:"–"}
+  details p{margin:0 0 16px}
+  .callout{margin-top:22px; border:1px solid rgba(245,158,11,.3); background:rgba(245,158,11,.06); border-left:3px solid var(--amber); border-radius:10px; padding:16px 18px}
+  .callout p{margin:0; color:#fde3b3}
+  footer{border-top:1px solid var(--border-soft); padding:36px 0; color:var(--muted-2); font-size:.9rem; text-align:center}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#top"><span class="dot"></span> precos-combustiveis</a>
+    <div class="nav-links">
+      <a href="#install">Install</a>
+      <a href="#quickstart">Quick start</a>
+      <a href="#prices">Prices</a>
+      <a href="#api">API</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="https://github.com/marcelogdomingues/precos-combustiveis-pt" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <span class="pill">● UNOFFICIAL · community project</span>
+    <h1>precos-combustiveis</h1>
+    <p class="tag">Client SDKs for the <b>DGEG "Preços dos Combustíveis"</b> API</p>
+    <p class="sub">Official Portuguese fuel prices — search stations by fuel type, district and municipality. Free API, no key required. TypeScript, Java and .NET, one identical API.</p>
+    <div class="chips"><span class="chip">🟦 TypeScript</span><span class="chip">☕ Java</span><span class="chip">🟣 .NET / C#</span></div>
+    <div class="hero-btns">
+      <a class="btn primary" href="#quickstart">Get started →</a>
+      <a class="btn" href="https://github.com/marcelogdomingues/precos-combustiveis-pt" target="_blank" rel="noopener">★ Star on GitHub</a>
+    </div>
+    <div class="badges">
+      <img src="https://github.com/marcelogdomingues/precos-combustiveis-pt/actions/workflows/typescript.yml/badge.svg" alt="TypeScript CI">
+      <img src="https://github.com/marcelogdomingues/precos-combustiveis-pt/actions/workflows/java.yml/badge.svg" alt="Java CI">
+      <img src="https://github.com/marcelogdomingues/precos-combustiveis-pt/actions/workflows/dotnet.yml/badge.svg" alt=".NET CI">
+      <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="why">
+    <div class="container">
+      <p class="eyebrow">Why</p>
+      <h2>Fuel prices, typed and unwrapped</h2>
+      <p>DGEG publishes official fuel prices, but wraps everything in a <code>{ status, mensagem, resultado }</code> envelope and returns prices as localized strings. These SDKs unwrap it, type it, and parse prices for you.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">⛽</div><h4>Search stations</h4><p>By fuel type, district and municipality — with coordinates.</p></div>
+        <div class="card"><div class="ico">💶</div><h4>Price parser</h4><p><code>"1,889 €"</code> → <code>1.889</code>, in every language.</p></div>
+        <div class="card"><div class="ico">📍</div><h4>Station detail</h4><p>Schedule, services, payment methods and location.</p></div>
+        <div class="card"><div class="ico">🏷️</div><h4>Reference data</h4><p>Districts, municipalities, fuel types and brands.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="container">
+      <p class="eyebrow">Install</p>
+      <h2>Add it to your project</h2>
+      <div class="tabs" data-tabs>
+        <div class="tab-btns"><button class="active" data-tab="i-ts">npm</button><button data-tab="i-java">Maven</button><button data-tab="i-net">.NET</button></div>
+        <div class="tab-pane active" id="i-ts"><pre><code class="language-bash">npm install precos-combustiveis</code></pre></div>
+        <div class="tab-pane" id="i-java"><pre><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;io.github.marcelogdomingues&lt;/groupId&gt;
+  &lt;artifactId&gt;precos-combustiveis&lt;/artifactId&gt;
+  &lt;version&gt;0.1.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre></div>
+        <div class="tab-pane" id="i-net"><pre><code class="language-bash">dotnet add package PrecosCombustiveis</code></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quickstart">
+    <div class="container">
+      <p class="eyebrow">Quick start</p>
+      <h2>Find the cheapest 95 in Lisboa</h2>
+      <div class="tabs" data-tabs>
+        <div class="tab-btns"><button class="active" data-tab="q-ts">TypeScript</button><button data-tab="q-java">Java</button><button data-tab="q-net">C#</button></div>
+        <div class="tab-pane active" id="q-ts"><pre><code class="language-typescript">import { DgegClient, FuelTypeId, parsePrice } from "precos-combustiveis";
+
+const dgeg = new DgegClient();
+const stations = await dgeg.searchStations({
+  fuelTypeIds: [FuelTypeId.Gasolina95],
+  districtId: 11, // Lisboa
+});
+const cheapest = stations
+  .sort((a, b) => parsePrice(a.Preco) - parsePrice(b.Preco))[0];
+console.log(cheapest.Nome, cheapest.Preco);</code></pre></div>
+        <div class="tab-pane" id="q-java"><pre><code class="language-java">DgegClient dgeg = DgegClient.builder().build();
+List&lt;Station&gt; stations = dgeg.searchStations(
+    new SearchStationsParams()
+        .fuelTypeIds(List.of(Prices.GASOLINA_95))
+        .districtId(11));
+stations.sort(Comparator.comparingDouble(s -> Prices.parse(s.preco)));
+System.out.println(stations.get(0).nome + " " + stations.get(0).preco);</code></pre></div>
+        <div class="tab-pane" id="q-net"><pre><code class="language-csharp">var dgeg = new DgegClient();
+var stations = await dgeg.SearchStationsAsync(new SearchStationsOptions {
+    FuelTypeIds = new[] { Prices.Gasolina95 },
+    DistrictId = 11,
+});
+var cheapest = stations.OrderBy(s => Prices.Parse(s.Preco)).First();
+Console.WriteLine($"{cheapest.Nome} {cheapest.Preco}");</code></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="prices">
+    <div class="container">
+      <p class="eyebrow">Prices</p>
+      <h2>From envelope to a number</h2>
+      <p>The API wraps payloads and localizes prices. The client unwraps and the parser normalizes.</p>
+      <div class="diagram">
+        <pre class="mermaid">
+flowchart LR
+    A["GET PesquisarPostos"] --> B["{ status, mensagem, resultado }"]
+    B -->|status true| C["Station[] (resultado)"]
+    B -->|status false| E["throw DgegError"]
+    C --> D["parsePrice('1,889 €') → 1.889"]
+        </pre>
+      </div>
+      <div class="callout"><p><b>Terms:</b> the DGEG API is free and public, but <b>commercial use is prohibited</b>. This is a thin client — you're responsible for how you use the data.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="api">
+    <div class="container">
+      <p class="eyebrow">Reference</p>
+      <h2>API surface</h2>
+      <p>Shown in TypeScript form; Java is the same in camelCase, C# adds <code>Async</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Area</th><th>Methods</th><th>Endpoint</th></tr></thead>
+          <tbody>
+            <tr><td>Stations (search)</td><td>searchStations(params)</td><td><code>PesquisarPostos</code></td></tr>
+            <tr><td>Station detail</td><td>stationDetail(id)</td><td><code>GetDadosPosto</code></td></tr>
+            <tr><td>Districts</td><td>districts</td><td><code>GetDistritos</code></td></tr>
+            <tr><td>Municipalities</td><td>municipalities(districtId)</td><td><code>GetMunicipios</code></td></tr>
+            <tr><td>Fuel types</td><td>fuelTypes</td><td><code>GetTiposCombustiveis</code></td></tr>
+            <tr><td>Brands</td><td>brands</td><td><code>GetMarcas</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions</h2>
+      <details><summary>Do I need an API key?</summary><p>No — the DGEG API is free and public. But <b>commercial use is prohibited</b> by DGEG's terms of use.</p></details>
+      <details><summary>How do I find fuel-type or district ids?</summary><p>Call <code>fuelTypes()</code> and <code>districts()</code>. Common fuel ids are also constants (e.g. Gasolina95 = 3201, GasoleoSimples = 2101).</p></details>
+      <details><summary>Is this affiliated with DGEG?</summary><p>No — it's an independent community client.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer><div class="container"><p>Unofficial — not affiliated with DGEG · Data © DGEG (non-commercial use) · MIT © Marcelo Domingues</p></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({startOnLoad:true, theme:'base', themeVariables:{
+    background:'#0c1d12', primaryColor:'#0f2417', primaryBorderColor:'#22c55e', primaryTextColor:'#e9f6ee',
+    lineColor:'#6f9a82', nodeBorder:'#22c55e', clusterBkg:'#0c1d12', edgeLabelBackground:'#0c1d12', textColor:'#e9f6ee'
+  }});
+</script>
+<script>
+  hljs.highlightAll();
+  document.querySelectorAll('[data-tabs]').forEach(group=>{
+    const btns=group.querySelectorAll('.tab-btns button');
+    btns.forEach(btn=>btn.addEventListener('click',()=>{
+      btns.forEach(b=>b.classList.remove('active'));
+      group.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      group.querySelector('#'+btn.dataset.tab).classList.add('active');
+    }));
+  });
+</script>
+</body>
+</html>

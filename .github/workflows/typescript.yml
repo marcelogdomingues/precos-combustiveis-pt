@@ -1,0 +1,30 @@
+name: TypeScript CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['typescript/**', '.github/workflows/typescript.yml']
+  pull_request:
+    paths: ['typescript/**', '.github/workflows/typescript.yml']
+
+defaults:
+  run:
+    working-directory: typescript
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: typescript/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

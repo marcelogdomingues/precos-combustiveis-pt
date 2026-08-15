@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+# Node (typescript/)
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+# Java (java/)
+target/
+# .NET (dotnet/)
+bin/
+obj/
+*.user
+# Editors
+.idea/
+.vs/
+*.iml
+# Env / secrets
+.env
+.env.*

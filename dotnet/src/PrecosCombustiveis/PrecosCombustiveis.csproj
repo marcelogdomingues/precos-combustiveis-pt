@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <PackageId>PrecosCombustiveis</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Marcelo Domingues</Authors>
+    <Description>Unofficial .NET client for the DGEG fuel-prices API (Preços dos Combustíveis, Portugal) — stations, prices, districts, municipalities, fuel types and brands. Free, no API key.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/marcelogdomingues/precos-combustiveis-pt</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/marcelogdomingues/precos-combustiveis-pt</RepositoryUrl>
+    <PackageTags>combustiveis;fuel-prices;portugal;dgeg;gasolina;gasoleo;sdk</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>
